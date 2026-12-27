@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width
+     initial-scale=1.0">
+     <title>My First Project</title>
+  </head>
+  <body>
+    <h1>Hello, Sabine!</h1>
+    <!-- Your content here -->
+  </body>
+</html>
+
+
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Жаңа жылдық сыйлық ❤️</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    color: white;
+    text-align: center;
+
+    background:
+        linear-gradient(
+            rgba(5, 10, 35, 0.35),
+            rgba(5, 10, 35, 0.55)
+        ),
+        url("winter.png");
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.card {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    max-width: 650px;
+    padding: 30px 20px;
+
+    background: rgba(10, 15, 40, 0.70);
+    border: 1px solid rgba(255, 215, 0, 0.5);
+    border-radius: 25px;
+
+    backdrop-filter: blur(5px);
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.2);
+}
+
+h1 {
+    font-size: clamp(30px, 7vw, 50px);
+    color: #ffd700;
+    text-shadow: 0 0 20px gold;
+}
+
+h2 {
+    font-size: 20px;
+}
+
+#clock {
+    color: #ffe9a3;
+    font-size: 18px;
+    margin: 20px 0;
+}
+
+#timer {
+    font-size: clamp(20px, 5vw, 32px);
+    font-weight: bold;
+    color: #fff3bd;
+    margin: 25px 0;
+    text-shadow: 0 0 15px gold;
+}
+
+button {
+    background: linear-gradient(45deg, #ffbb33, #ffe680);
+    color: #251500;
+
+    border: none;
+    border-radius: 30px;
+    padding: 15px 25px;
+
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+    transition: 0.3s;
+}
+
+button:hover:enabled {
+    transform: scale(1.05);
+}
+
+button:disabled {
+    background: #777;
+    color: white;
+    cursor: not-allowed;
+    box-shadow: none;
+    opacity: 0.8;
+}
+
+#message {
+    display: none;
+    font-size: 20px;
+    line-height: 1.7;
+    margin-top: 25px;
+    color: #fff5d6;
+    animation: appear 2s ease;
+}
+
+#celebration {
+    display: none;
+    font-size: clamp(25px, 7vw, 45px);
+    color: gold;
+    text-shadow: 0 0 25px gold;
+    animation: appear 2s ease;
+    margin: 20px 0;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#snow {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 3;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="snow"></canvas>
+
+<div class="card">
+
+    <h1>🎄 Жаңа жылға дейін 🎄</h1>
+
+    <h2>2027 жылға санаулы уақыт қалды!</h2>
+
+    <div id="clock">
+        🇰🇿 Қазақстан уақыты
+    </div>
+
+    <div id="timer">
+        Жүктелуде...
+    </div>
+
+    <div id="celebration">
+        🎆 ЖАҢА 2027 ЖЫЛ ҚҰТТЫ БОЛСЫН! 🎆
+    </div>
+
+    <button id="giftButton" onclick="showMessage()" disabled>
+        🔒 Жаңа жылда ашылады
+    </button>
+
+    <div id="message">
+
+        <h2>Жаңа жылыңмен! 🎄❤️</h2>
+
+        Сенің өмірімде болғаныңа өте қуаныштымын.
+        Арамызда қанша қашықтық болса да,
+        сен мен үшін ерекше жансың.
+
+        <br><br>
+
+        Жаңа жыл саған шексіз бақыт, қуаныш,
+        күлкі және көптеген әдемі сәттер сыйласын.
+        Барлық армандарың орындалсын! ✨
+
+        <br><br>
+
+        Бір күні міндетті түрде кездесіп,
+        бірге керемет уақыт өткіземіз деп үміттенемін.
+
+        <br><br>
+
+        Сенімен танысқаныма өте қуаныштымын!
+        ❤️🎆
+
+    </div>
+
+</div>
+
+<script>
+
+// Қазақстанның жаңа жыл уақыты
+// 2027 жылғы 1 қаңтар, 00:00 (UTC+5)
+
+const target = new Date("2026-12-31T19:00:00Z");
+
+let newYearStarted = false;
+
+function updateTimer() {
+
+    const now = new Date();
+    const diff = target - now;
+
+    // Қазақстандағы ағымдағы уақыт
+    const kazakhTime = new Intl.DateTimeFormat(
+        "kk-KZ",
+        {
+            timeZone: "Asia/Almaty",
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit"
+        }
+    ).format(now);
+
+    document.getElementById("clock").innerHTML =
+        "🇰🇿 Қазақстан уақыты: " + kazakhTime;
+
+    const giftButton = document.getElementById("giftButton");
+
+    if (diff <= 0) {
+
+        document.getElementById("timer").style.display = "none";
+
+        giftButton.disabled = false;
+
+        giftButton.innerHTML = "🎁 Сыйлықты ашу ❤️";
+
+        if (!newYearStarted) {
+
+            newYearStarted = true;
+
+            document.getElementById("celebration").style.display = "block";
+
+            fireworks();
+        }
+
+        return;
+    }
+
+    giftButton.disabled = true;
+
+    giftButton.innerHTML = "🔒 Жаңа жылда ашылады";
+
+    const days = Math.floor(diff / 86400000);
+    const hours = Math.floor(diff / 3600000) % 24;
+    const minutes = Math.floor(diff / 60000) % 60;
+    const seconds = Math.floor(diff / 1000) % 60;
+
+    document.getElementById("timer").innerHTML =
+        days + " күн " +
+        hours + " сағат " +
+        minutes + " минут " +
+        seconds + " секунд";
+}
+
+function showMessage() {
+
+    if (Date.now() < target.getTime()) {
+        return;
+    }
+
+    document.getElementById("message").style.display = "block";
+
+    fireworks();
+}
+
+setInterval(updateTimer, 1000);
+
+updateTimer();
+
+
+// ❄️ Қар анимациясы
+
+const canvas = document.getElementById("snow");
+const ctx = canvas.getContext("2d");
+
+let snowflakes = [];
+
+function resizeCanvas() {
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    snowflakes = [];
+
+    for (let i = 0; i < 100; i++) {
+
+        snowflakes.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            radius: Math.random() * 3 + 1,
+            speed: Math.random() * 2 + 1
+        });
+    }
+}
+
+function drawSnow() {
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    ctx.fillStyle = "white";
+
+    snowflakes.forEach(flake => {
+
+        ctx.beginPath();
+
+        ctx.arc(
+            flake.x,
+            flake.y,
+            flake.radius,
+            0,
+            Math.PI * 2
+        );
+
+        ctx.fill();
+
+        flake.y += flake.speed;
+
+        flake.x += Math.sin(flake.y * 0.01) * 0.5;
+
+        if (flake.y > canvas.height) {
+
+            flake.y = -5;
+            flake.x = Math.random() * canvas.width;
+        }
+    });
+
+    requestAnimationFrame(drawSnow);
+}
+
+resizeCanvas();
+
+drawSnow();
+
+window.addEventListener("resize", resizeCanvas);
+
+
+// 🎆 Фейерверктер
+
+function fireworks() {
+
+    for (let i = 0; i < 30; i++) {
+
+        const star = document.createElement("div");
+
+        star.innerHTML = "✨🎆";
+
+        star.style.position = "fixed";
+        star.style.left = Math.random() * 100 + "%";
+        star.style.top = Math.random() * 100 + "%";
+        star.style.fontSize = "25px";
+        star.style.pointerEvents = "none";
+        star.style.zIndex = "10";
+
+        document.body.appendChild(star);
+
+        setTimeout(() => {
+            star.remove();
+        }, 2000);
+    }
+}
+
+</script>
+
+</body>
+</html>
